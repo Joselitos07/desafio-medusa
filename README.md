@@ -6,7 +6,7 @@ Projeto prático feito para o desafio da DIO usando duas máquinas virtuais no V
 
 - `users.txt` — lista de usuários usada nos testes.
 - `passwords.txt` — lista de senhas usada nos testes.
-- `/images` — prints dos comandos que rodei no terminal.
+- `/Imagens` — prints dos comandos que rodei no terminal.
 
 ---
 
@@ -20,7 +20,7 @@ Antes de começar os ataques, rodei o Nmap para confirmar se as portas que eu ia
 nmap -sV -p 21,80,445 192.168.56.101
 ```
 
-![Scan Nmap](images/01-nmap.jpg)
+![Scan Nmap](Imagens/01-nmap.jpg)
 
 ---
 
@@ -45,7 +45,7 @@ medusa -h 192.168.56.101 -U users.txt -P passwords.txt -M ftp -t 4
 
 Ele achou o usuário `msfadmin` e a senha `msfadmin`. Depois entrei pelo comando `ftp 192.168.56.101` no próprio terminal para confirmar que o login funcionava mesmo.
 
-![Teste FTP](images/02-medusa-ftp.jpg)
+![Teste FTP](Imagens/02-medusa-ftp.jpg)
 
 ---
 
@@ -65,7 +65,7 @@ medusa -h 192.168.56.101 -U users.txt -p msfadmin -M smbnt
 
 Ele confirmou o acesso `msfadmin:msfadmin` no compartilhamento `ADMIN$`.
 
-![Teste SMB](images/03-medusa-smb.jpg)
+![Teste SMB](Imagens/03-medusa-smb.jpg)
 
 ---
 
@@ -81,7 +81,7 @@ hydra -L users.txt -P passwords.txt 192.168.56.101 http-post-form "/dvwa/login.p
 
 O Hydra testou as 25 combinações e encontrou o login `admin` com a senha `password`.
 
-![Teste DVWA](images/04-dvwa-hydra.jpg)
+![Teste DVWA](Imagens/04-dvwa-hydra.jpg)
 
 ---
 
